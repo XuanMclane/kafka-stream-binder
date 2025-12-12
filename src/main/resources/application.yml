@@ -1,0 +1,48 @@
+spring:
+  cloud:
+    function:
+      definition: producer;enhancer;aggregate;join
+    stream:
+      bindings:
+        producer-out-0:
+          destination: first-topic
+          content-type: application/json
+        enhancer-in-0:
+          destination: first-topic
+          content-type: application/json
+        enhancer-out-0:
+          destination: second-topic
+          content-type: application/json
+        aggregate-in-0:
+          destination: first-topic
+          content-type: application/json
+        aggregate-out-0:
+          destination: third-topic
+          content-type: application/json
+        join-in-0:
+          destination: second-topic
+          content-type: application/json
+        join-in-1:
+          destination: third-topic
+          content-type: application/json
+        join-out-0:
+          destination: fourth-topic
+          content-type: application/json
+      kafka:
+        binder:
+          brokers: localhost:9092
+        bindings:
+          producer-out-0:
+            producer:
+              configuration:
+                key.serializer: org.apache.kafka.common.serialization.StringSerializer
+        streams:
+          binder:
+            brokers: localhost:9092
+            configuration:
+              key.serde: org.apache.kafka.common.serialization.Serdes$StringSerde
+              value.serde: org.apache.kafka.common.serialization.Serdes$StringSerde
+            functions:
+              enhancer:
+                application-id: enhancer-consumer
+            auto-create-topics: true
